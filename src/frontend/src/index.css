@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* OKLCH tokens — raw L C H values */
+    --background: 98.5% 0.005 80; /* #fafaf8 off-white warm */
+    --foreground: 18% 0.01 50; /* #222 near-black */
+
+    --card: 100% 0 0; /* white */
+    --card-foreground: 18% 0.01 50;
+
+    --popover: 100% 0 0;
+    --popover-foreground: 18% 0.01 50;
+
+    --primary: 67% 0.09 75; /* gold #c6a15b */
+    --primary-foreground: 100% 0 0;
+
+    --secondary: 93% 0.008 80; /* light warm gray */
+    --secondary-foreground: 18% 0.01 50;
+
+    --muted: 93% 0.008 80;
+    --muted-foreground: 52% 0.01 60;
+
+    --accent: 67% 0.09 75;
+    --accent-foreground: 100% 0 0;
+
+    --destructive: 50% 0.22 27;
+    --destructive-foreground: 100% 0 0;
+
+    --border: 89% 0.015 75; /* #e8e0d4 subtle warm border */
+    --input: 89% 0.015 75;
+    --ring: 67% 0.09 75;
+
+    --gold: 67% 0.09 75;
+    --gold-hover: 56% 0.085 72;
+    --matte-black: 14% 0.005 50; /* #111 */
+
+    --radius: 4px;
+
+    --chart-1: 67% 0.09 75;
+    --chart-2: 56% 0.085 72;
+    --chart-3: 18% 0.01 50;
+    --chart-4: 93% 0.008 80;
+    --chart-5: 52% 0.01 60;
+
+    --sidebar: 98.5% 0.005 80;
+    --sidebar-foreground: 18% 0.01 50;
+    --sidebar-primary: 67% 0.09 75;
+    --sidebar-primary-foreground: 100% 0 0;
+    --sidebar-accent: 93% 0.008 80;
+    --sidebar-accent-foreground: 18% 0.01 50;
+    --sidebar-border: 89% 0.015 75;
+    --sidebar-ring: 67% 0.09 75;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Open Sans", sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+/* Scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+
+/* Nav transition */
+.nav-scrolled {
+  background: white !important;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Gold accent line */
+.gold-rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  background: oklch(var(--gold));
+  margin: 1.25rem 0;
+}
+
+/* Portfolio overlay */
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+.portfolio-item:hover img {
+  transform: scale(1.06);
+}
